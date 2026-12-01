@@ -155,7 +155,9 @@ def install_update():
         import zipfile, io, hashlib
         UA = {'User-Agent': 'JelE-Clipper/' + VERSION}
         def get_(url, t=180): return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t).read()
-        def ok_rel(rel): return rel and '..' not in rel and not rel.startswith('/') and os.path.basename(rel).lower() != 'config.js' and not rel.replace('\\', '/').startswith('clipper/data/')
+        def ok_rel(rel):   # an update only ever touches the Clipper itself: never your mascot, overlays, scenes or config.js
+            r_ = (rel or '').replace('\\', '/')
+            return bool(r_) and '..' not in r_ and not r_.startswith('/') and r_.startswith('clipper/') and os.path.basename(r_).lower() != 'config.js' and not r_.startswith('clipper/data/')
         files = []   # (rel, bytes)
         man = None
         if info.get('manifest'):   # small updates: only the files that changed, each checked against its fingerprint (sha256)

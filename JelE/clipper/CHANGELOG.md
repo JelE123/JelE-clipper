@@ -2,6 +2,10 @@
 
 Everything that changed per version. The newest version is at the top.
 
+## 6.63 · 1 December 2026
+
+- **Updates only touch the Clipper.** An update can never change your mascot, outfits, overlays, scenes or config.js anymore, only the files of the Clipper itself.
+
 ## 6.62 · 13 November 2026
 
 - **Export screen: see what the apps put over your video.** "App buttons" shows the buttons and text of **TikTok, YouTube Shorts or Instagram Reels** exactly where they appear (likes, comments, share on the right, your name and post text at the bottom, the menu bar). On the pc screen you see YouTube: the buttons next to a vertical short, or the player bar under a horizontal video.
