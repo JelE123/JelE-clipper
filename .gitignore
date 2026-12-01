@@ -1,7 +1,17 @@
+# Alleen de Clipper mag naar GitHub. Al het andere wordt standaard genegeerd.
+/*
+!/.github/
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/JelE/
+/JelE/*
+!/JelE/clipper/
+
 # Geheimen: nooit uploaden
-JelE/mascotte/config.js
 config.js
 .env
+*.key
 
 # Eigen data van de Clipper
 JelE/clipper/data/
