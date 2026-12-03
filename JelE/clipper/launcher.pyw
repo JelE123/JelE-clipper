@@ -98,7 +98,7 @@ def start_clipper():
     except OSError:
         pass
     env = dict(os.environ, JELE_LAUNCHER='1', PYTHONIOENCODING='utf-8', PYTHONUNBUFFERED='1')
-    args = [py(), os.path.join(HERE, 'clipper.py'), '--no-browser'] + [a for a in sys.argv[1:] if a.startswith('--') and a != '--no-window']
+    args = [py(), os.path.join(HERE, 'clipper.py'), '--no-browser'] + [a for a in sys.argv[1:] if a.startswith('--') and a not in ('--no-window', '--detached')]
     fh = open(LOG, 'a', encoding='utf-8', errors='replace')
     p = subprocess.Popen(args, cwd=HERE, env=env, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, creationflags=NOWIN)
     fh.close()
@@ -212,8 +212,24 @@ def main():
     g.join()
 
 
+def detach_from_obs():
+    # OBS starts us with os.execute, and Windows then hands us copies of OBS's open handles,
+    # including the socket of its WebSocket server on port 4455. Because the launcher keeps running,
+    # that port stayed taken after OBS closed, and the next OBS could not start its WebSocket server
+    # ("Only one usage of each socket address"). So: start a clean copy of ourselves that inherits
+    # nothing (close_fds=True), and let this copy exit at once.
+    if os.name != 'nt' or not QUIET or '--detached' in sys.argv: return False
+    try:
+        subprocess.Popen([sys.executable, os.path.abspath(__file__)] + sys.argv[1:] + ['--detached'], cwd=HERE, close_fds=True,
+                         creationflags=0x00000008 | 0x00000200 | NOWIN)   # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | no window
+        return True
+    except Exception as e:
+        note('detach failed:', e); return False
+
+
 if __name__ == '__main__':
     try:
+        if detach_from_obs(): sys.exit(0)
         main()
     except Exception:
         import traceback

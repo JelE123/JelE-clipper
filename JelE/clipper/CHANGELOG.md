@@ -2,6 +2,9 @@
 
 Everything that changed per version. The newest version is at the top.
 
+## 6.64 · 3 December 2026
+- Fix: after closing OBS once, the next OBS could not start its WebSocket server (port 4455 stayed taken). The Clipper started by OBS kept a copy of OBS's network handle; it now starts itself clean, so OBS can always connect again.
+
 ## 6.63 · 1 December 2026
 
 - **Updates only touch the Clipper.** An update can never change your mascot, outfits, overlays, scenes or config.js anymore, only the files of the Clipper itself.
